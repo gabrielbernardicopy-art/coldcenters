@@ -78,6 +78,12 @@ a:focus-visible{outline:2px solid var(--br);outline-offset:3px}
 .cost .t{height:10px;background:var(--line);overflow:hidden}
 .cost .t i{display:block;height:100%;background:var(--cu)}
 .cost .t i.br{background:var(--br)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:8px 0 0;padding:0 0 clamp(36px,5vw,64px);list-style:none;counter-reset:s}
+.how li{border-top:1px solid #2c3845;padding-top:16px;counter-increment:s}
+.how li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1f7ae0;color:#fff;font:800 16px Archivo,sans-serif;margin-bottom:10px}
+.how b{display:block;color:#fff;font-family:Archivo,sans-serif;font-size:18px;margin-bottom:6px}
+.how span{color:#b9c6d3;font-size:15px}
+.howt{font:800 14px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5aa6ff;margin:28px 0 12px}
 .part{background:#070b10;color:#f3f6f9}
 .part p{color:#b9c6d3}
 .part ul{margin:0;padding-left:18px;color:#d6e0ea}
@@ -93,8 +99,8 @@ footer p{color:#9aa8b6}
 .menu:focus-visible{outline:2px solid var(--br);outline-offset:2px}
 @media(max-width:980px){.mkts,.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.menu{display:inline-flex}.links{display:none;width:100%;flex-direction:column;gap:0;margin-left:0;font-size:17px}.links a{padding:12px 0;border-top:1px solid var(--line)}nav.open .links{display:flex}}
-@media(max-width:600px){.lbl{display:none}.loopfig{height:auto;aspect-ratio:720/380;margin-top:24px}.banner p{font-size:17px}.tick a{width:100%}}
-@media(max-width:760px){.two,.trio,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lbl{display:none}.loopfig{height:auto;aspect-ratio:1240/440;margin-top:24px}.banner p{font-size:17px}.tick a{width:100%}}
+@media(max-width:760px){.two,.trio,footer .wrap,.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.mkts,.news{grid-template-columns:minmax(0,1fr)}.facts div{padding:16px 14px}.n{font-size:26px}.l{font-size:13px}.cost .r{grid-template-columns:7.5em minmax(0,1fr) 3.5em;font-size:14px}}
 </style>
 </head>
@@ -141,7 +147,10 @@ footer p{color:#9aa8b6}
   <g transform="translate(925 96)"><use href="#fanu"/></g><g transform="translate(1095 96)"><use href="#fanu"/></g>
   <g stroke="#5aa6ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"><path d="M925 50c-8-10 8-16 0-26"/><path d="M1095 50c-8-10 8-16 0-26"/><path d="M1010 56c-8-10 8-16 0-26"/></g>
   <text class="lbl" x="840" y="350" fill="#9aa7b4" font-size="15" font-family="Inter,sans-serif">Dry cooler · água a 45 °C</text>
+ <g transform="translate(92 122)"><circle r="34" fill="#1f7ae0" stroke="#070b10" stroke-width="5"/><text y="13" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="Archivo,Inter,sans-serif">1</text></g><g transform="translate(522 202)"><circle r="34" fill="#1f7ae0" stroke="#070b10" stroke-width="5"/><text y="13" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="Archivo,Inter,sans-serif">2</text></g><g transform="translate(842 318)"><circle r="34" fill="#1f7ae0" stroke="#070b10" stroke-width="5"/><text y="13" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="Archivo,Inter,sans-serif">3</text></g>
  </svg>
+ <p class="howt">Como funciona</p>
+ <ol class="how"><li><b>Capta o calor dos chips</b><span>Placas frias encostadas nas GPUs recebem líquido. Ele absorve o calor dos chips e sai mais quente do rack.</span></li><li><b>A CDU bombeia e controla</b><span>A unidade de distribuição separa o circuito dos racks do circuito externo e mantém temperatura, vazão e pressão.</span></li><li><b>O dry cooler devolve ao ar</b><span>Ventiladores passam ar pelas aletas de cobre e a água volta a 45 °C para os chips, sem compressor e sem evaporar água.</span></li></ol>
 </div></header>
 
 <section class="band" id="quem-somos"><div class="wrap two">
@@ -246,9 +255,7 @@ footer p{color:#9aa8b6}
  menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
  document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
  const loop=document.getElementById("loop");
- const fit=()=>loop.setAttribute("viewBox",innerWidth<=600?"500 20 720 380":"0 0 1240 440");
- fit();addEventListener("resize",fit);
- const lab=[["1982","ano de fundação do laboratório"],["3.000 m²","de laboratórios de ensaio"],["40+ anos","de parceria com fabricante global de compressores"],["2014","credenciado como unidade de inovação industrial em refrigeração"]];
+  const lab=[["1982","ano de fundação do laboratório"],["3.000 m²","de laboratórios de ensaio"],["40+ anos","de parceria com fabricante global de compressores"],["2014","credenciado como unidade de inovação industrial em refrigeração"]];
  document.getElementById("lab").innerHTML=lab.map(f=>`<div><div class="n">${f[0]}</div><div class="l">${f[1]}</div></div>`).join("");
  const cost=[["Serpentina",42,1],["Ventiladores EC",28,0],["Estrutura de aço",13,1],["Montagem e teste",9,1],["Elétrica e controle",8,0]];
  document.getElementById("cost").innerHTML=cost.map(c=>`<div class="r"><span>${c[0]}</span><div class="t"><i class="${c[2]?"br":""}" style="width:${c[1]/42*100}%"></i></div><span class="v">~${c[1]}%</span></div>`).join("");
