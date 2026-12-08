@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColdCenters · Thermal engineering for AI data centers</title>
+<link rel="alternate" hreflang="pt-BR" href="https://coldcenters.com.br/">
+<link rel="alternate" hreflang="en" href="https://coldcenters.com.br/en/">
+<meta name="claude:search" content="English version of the corporate site of ColdCenters, a Brazilian thermal-engineering company developing cooling for AI data centers: dry coolers, CDUs, skids and service. Who we are, purpose and values, sustainability, innovation, solutions by market and industry news.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: corporate site of a thermal-engineering manufacturer, mirroring a global listed maker's structure and restraint
+   IDEA the investor-grade manufacturer homepage: banner, who we are, purpose, sustainability, innovation, solutions by market, news
+   PICTURE dark full-width banner with the animated cooling loop: hot GPUs, CDU, dry cooler, coolant flowing
+   COLOUR white ground, ink #0e1720, ice blue #1f7ae0 as the brand colour, copper #e8692c only for heat; night version on #0a0f15
+   TYPE Archivo 800 for headings + Inter
+   LAYOUT banner full width with title over the picture; then white corporate bands with text left and figures right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f15);--bg2:light-dark(#f2f5f8,#111821);--ink:light-dark(#0e1720,#eef3f7);--soft:light-dark(#4b5967,#9aa8b6);--br:light-dark(#1f7ae0,#5aa6ff);--line:light-dark(#dbe2e9,#223040);--cu:#e8692c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n,.logo{font-family:Archivo,Inter,sans-serif;letter-spacing:-.015em}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;margin:0 0 16px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:700}
+p{margin:0 0 14px;max-width:66ch;color:var(--soft)}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover,.links a:focus-visible{color:var(--br)}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--br);text-decoration:none}
+.more::after{content:"→"}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;background:var(--br);color:#fff;white-space:nowrap}
+.btn.light{background:#fff;color:#0e1720}
+a:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.banner{background:#070b10;color:#f3f6f9;padding-bottom:0}
+.banner p{color:#b9c6d3;font-size:19px}
+.tick{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.tick a{font-size:14px;border:1px solid #2c3845;border-radius:4px;padding:8px 12px;text-decoration:none;color:#d6e0ea}
+.tick a b{color:#fff}
+.loopfig{display:block;width:100%;height:clamp(240px,34vw,430px);margin-top:36px}
+.flow{stroke-dasharray:14 18;animation:flow 1.6s linear infinite}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-64}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.fan{animation:none}}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:22px 20px}
+.alt .facts div{background:var(--bg2)}
+.n{font-size:clamp(32px,4vw,46px);font-weight:800;line-height:1;color:var(--br);white-space:nowrap}
+.l{font-size:14px;color:var(--soft);margin-top:8px}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trio>div{border-top:3px solid var(--br);padding-top:18px}
+.mkts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.mkt{background:var(--bg);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.mkt .k{font-size:13px;font-weight:600;color:var(--br);margin-bottom:8px}
+.mkt ul{margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:15px}
+.mkt .more{margin-top:auto}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.news article{border-top:1px solid var(--line);padding-top:16px}
+.news .d{font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:var(--br)}
+.news .c{font-size:13px;color:var(--soft);margin-left:8px}
+.news h3{font-size:18px;margin-top:8px}
+.cost{display:grid;gap:12px;margin-top:12px}
+.cost .r{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px}
+.cost .v{text-align:right;white-space:nowrap;font-weight:600}
+.cost .t{height:10px;background:var(--line);overflow:hidden}
+.cost .t i{display:block;height:100%;background:var(--cu)}
+.cost .t i.br{background:var(--br)}
+.part{background:#070b10;color:#f3f6f9}
+.part p{color:#b9c6d3}
+.part ul{margin:0;padding-left:18px;color:#d6e0ea}
+.part li{margin-bottom:6px}
+.part .box{border:1px solid #2c3845;padding:22px}
+footer{background:#070b10;color:#9aa8b6;font-size:14px;border-top:1px solid #1c2632}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer p{color:#9aa8b6}
+.src{margin:0;padding-left:18px;font-size:13px;line-height:1.55}
+.lang{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.lang:hover{color:var(--br)}
+.menu{display:none;margin-left:auto;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:600 15px Inter,sans-serif;padding:0 14px;align-items:center;gap:8px;cursor:pointer}
+.menu:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+@media(max-width:980px){.mkts,.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.menu{display:inline-flex}.links{display:none;width:100%;flex-direction:column;gap:0;margin-left:0;font-size:17px}.links a{padding:12px 0;border-top:1px solid var(--line)}nav.open .links{display:flex}}
+@media(max-width:600px){.lbl{display:none}.loopfig{height:auto;aspect-ratio:720/380;margin-top:24px}.banner p{font-size:17px}.tick a{width:100%}}
+@media(max-width:760px){.two,.trio,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mkts,.news{grid-template-columns:minmax(0,1fr)}.facts div{padding:16px 14px}.n{font-size:26px}.l{font-size:13px}.cost .r{grid-template-columns:7.5em minmax(0,1fr) 3.5em;font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14a10 10 0 0 1 10-10h4" stroke="#e8692c" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M24 14a10 10 0 0 1-10 10h-4" stroke="#1f7ae0" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/></svg>ColdCenters</a>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <div class="links" id="links"><a href="#quem-somos">About us</a><a href="#solucoes">Solutions</a><a href="#inovacao">Innovation</a><a href="#sustentabilidade">Sustainability</a><a href="#noticias">News</a><a href="#parceria">Partnerships</a><a class="lang" href="/" hreflang="pt-BR" lang="pt-BR">PT</a></div>
+</div></nav>
+
+<header class="band banner" id="top"><div class="wrap">
+ <h1>Thermal engineering for the age of artificial intelligence</h1>
+ <p>ColdCenters develops cooling for AI data centers in Brazil: dry coolers, liquid distribution and thermal service.</p>
+ <div class="tick">
+  <a href="#noticias"><b>Industry</b> · Samsung in talks to buy a data center cooling manufacturer</a>
+  <a href="#sustentabilidade"><b>Brazil</b> · New Redata law caps water use in data centers</a>
+ </div>
+ <svg class="loopfig" id="loop" viewBox="0 0 1240 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated cooling loop: liquid flows through the chips, the CDU and the dry cooler">
+  <defs>
+   <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8692c" stop-opacity=".5"/><stop offset="1" stop-color="#e8692c" stop-opacity="0"/></radialGradient>
+   <radialGradient id="cold" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5aa6ff" stop-opacity=".35"/><stop offset="1" stop-color="#5aa6ff" stop-opacity="0"/></radialGradient>
+   <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9d6b"/><stop offset="1" stop-color="#c4561f"/></linearGradient>
+   <pattern id="fins" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="url(#fin)"/><path d="M0 0v7" stroke="#ffd0b5" stroke-width="1.2"/></pattern>
+   <g id="gpu"><rect width="58" height="58" rx="6" fill="#1a222c" stroke="#2f3b48"/><rect x="13" y="13" width="32" height="32" rx="3" fill="#e8692c"/><rect x="17" y="17" width="24" height="24" rx="2" fill="#ffb08a"/></g>
+   <g id="fanu"><circle r="30" fill="#0b0f14" stroke="#3a4755" stroke-width="3"/><g class="fan"><path d="M0-24C10-14 8-4 0 0C-8-4-10-14 0-24ZM0 24C-10 14-8 4 0 0C8 4 10 14 0 24ZM-24 0C-14-10-4-8 0 0C-4 8-14 10-24 0ZM24 0C14 10 4 8 0 0C4-8 14-10 24 0Z" fill="#9aa7b4"/></g><circle r="5" fill="#f3f6f9"/></g>
+  </defs>
+  <ellipse cx="250" cy="250" rx="250" ry="200" fill="url(#glow)"/>
+  <ellipse cx="1010" cy="210" rx="250" ry="190" fill="url(#cold)"/>
+  <rect x="90" y="120" width="330" height="260" rx="18" fill="#0d1117" stroke="#2f3b48"/>
+  <g transform="translate(118 148)"><use href="#gpu"/></g><g transform="translate(193 148)"><use href="#gpu"/></g><g transform="translate(268 148)"><use href="#gpu"/></g><g transform="translate(343 148)"><use href="#gpu"/></g>
+  <g transform="translate(118 222)"><use href="#gpu"/></g><g transform="translate(193 222)"><use href="#gpu"/></g><g transform="translate(268 222)"><use href="#gpu"/></g><g transform="translate(343 222)"><use href="#gpu"/></g>
+  <g transform="translate(118 296)"><use href="#gpu"/></g><g transform="translate(193 296)"><use href="#gpu"/></g><g transform="translate(268 296)"><use href="#gpu"/></g><g transform="translate(343 296)"><use href="#gpu"/></g>
+  <text class="lbl" x="90" y="104" fill="#9aa7b4" font-size="15" font-family="Inter,sans-serif">GPU racks</text>
+  <rect x="520" y="200" width="150" height="110" rx="12" fill="#0d1117" stroke="#3a4755"/>
+  <circle cx="565" cy="255" r="22" fill="#132233" stroke="#5aa6ff" stroke-width="2.5"/><circle cx="625" cy="255" r="22" fill="#132233" stroke="#5aa6ff" stroke-width="2.5"/>
+  <text class="lbl" x="520" y="340" fill="#9aa7b4" font-size="15" font-family="Inter,sans-serif">CDU</text>
+  <path d="M420 190H470V225H520" stroke="#e8692c" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M420 190H470V225H520" stroke="#ffd0b5" stroke-width="3" fill="none" class="flow" stroke-linejoin="round"/>
+  <path d="M520 285H470V320H420" stroke="#1f7ae0" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M520 285H470V320H420" stroke="#d6efff" stroke-width="3" fill="none" class="flow" stroke-linejoin="round"/>
+  <path d="M670 225H760V150H840" stroke="#e8692c" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M670 225H760V150H840" stroke="#ffd0b5" stroke-width="3" fill="none" class="flow" stroke-linejoin="round"/>
+  <path d="M1180 300H1200V380H720V285H670" stroke="#1f7ae0" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M1180 300H1200V380H720V285H670" stroke="#d6efff" stroke-width="3" fill="none" class="flow" stroke-linejoin="round"/>
+  <rect x="840" y="96" width="340" height="40" rx="8" fill="#1a222c" stroke="#3a4755"/>
+  <polygon points="850,310 1000,136 1012,136 862,310" fill="url(#fins)"/><polygon points="1170,310 1020,136 1008,136 1158,310" fill="url(#fins)" opacity=".8"/>
+  <rect x="840" y="300" width="340" height="16" rx="4" fill="#2a3542"/>
+  <g transform="translate(925 96)"><use href="#fanu"/></g><g transform="translate(1095 96)"><use href="#fanu"/></g>
+  <g stroke="#5aa6ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"><path d="M925 50c-8-10 8-16 0-26"/><path d="M1095 50c-8-10 8-16 0-26"/><path d="M1010 56c-8-10 8-16 0-26"/></g>
+  <text class="lbl" x="840" y="350" fill="#9aa7b4" font-size="15" font-family="Inter,sans-serif">Dry cooler · 45 °C water</text>
+ </svg>
+</div></header>
+
+<section class="band" id="quem-somos"><div class="wrap two">
+ <div>
+  <h2>About us</h2>
+  <p>ColdCenters designs, develops and tests thermal solutions for critical AI infrastructure. Our equipment removes heat from the chips and rejects it to the environment efficiently, reliably and without consuming water.</p>
+  <p>Our engineering was born in Latin America's largest refrigeration research laboratory, which for more than four decades has developed compressors, heat exchangers and refrigeration systems with major global manufacturers.</p>
+  <a class="more" href="#inovacao">Discover our engineering</a>
+ </div>
+ <div>
+  <div class="facts" id="lab"></div>
+  <p class="note">Public data from the university laboratory where our engineering was formed. ColdCenters is an independent company; use of the facilities depends on an R&amp;D agreement.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="proposito"><div class="wrap">
+ <h2>Purpose and values</h2>
+ <p>Our purpose is to take heat out of the way of artificial intelligence in Brazil. Our values guide how we design, build and serve.</p>
+ <div class="trio" style="margin-top:24px">
+  <div><h3>Proven engineering</h3><p>Performance measured in a climate chamber and independently verified before any promise is made.</p></div>
+  <div><h3>Made in Brazil</h3><p>Copper, aluminium, steel and assembly in Brazil, with lead times and support from the people who built it.</p></div>
+  <div><h3>Long-term partnership</h3><p>From design to service, alongside the customer for the whole life of the equipment.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="sustentabilidade"><div class="wrap two">
+ <div>
+  <h2>Sustainability</h2>
+  <p>We help our customers reach their goals with solutions that cut energy use and eliminate water evaporation in cooling.</p>
+  <p>Brazil's Redata law (Law 15,504/2026), the special tax regime for data centers, caps the water use of participating facilities and only waives import duty on equipment with no Brazilian-made equivalent. Dry cooling, made in Brazil, meets both conditions.</p>
+  <a class="more" href="#solucoes">See solutions</a>
+ </div>
+ <div class="facts">
+  <div><div class="n">0.05 L/kWh</div><div class="l">Redata water limit</div></div>
+  <div><div class="n">0 L</div><div class="l">of water evaporated in dry cooling</div></div>
+  <div><div class="n">45 °C</div><div class="l">water temperature accepted by the latest AI racks</div></div>
+  <div><div class="n">Local</div><div class="l">Redata only waives duty on imports with no Brazilian-made equivalent</div></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="inovacao"><div class="wrap two">
+ <div>
+  <h2>Innovation</h2>
+  <p>We build long-term relationships with research centers and suppliers to develop thermal solutions tailored to each climate and each data center.</p>
+  <p>Our development follows the industry reference standards: Eurovent EN 1048 for dry coolers, AHRI 1360 for IT cooling equipment and the Open Compute Project CDU test methodology. Every product family goes through prototype, climate-chamber testing, field pilot and certification.</p>
+  <a class="more" href="#parceria">Develop with us</a>
+ </div>
+ <div>
+  <h3>Cost breakdown of a dry cooler</h3>
+  <p style="font-size:14px">Order-of-magnitude estimate. In blue, what can be sourced in Brazil.</p>
+  <div class="cost" id="cost"></div>
+ </div>
+</div></section>
+
+<section class="band" id="solucoes"><div class="wrap">
+ <h2>Solutions for your market</h2>
+ <p>We develop thermal management solutions for the needs of each operation, from the rooftop heat rejection to the unit that feeds the racks. Product line in development; specifications are design targets.</p>
+ <div class="mkts">
+  <div class="mkt"><div class="k">Heat rejection</div><h3>Cold Dry</h3><p>Dry cooler for 45 °C water loops, with no compressor and no water consumption.</p><ul><li>500 kW to 1.5 MW per module</li><li>Variable-speed EC fans</li></ul><a class="more" href="#parceria">Learn more</a></div>
+  <div class="mkt"><div class="k">Liquid distribution</div><h3>Cold Flow</h3><p>Facility CDU that feeds rows of racks with temperature and pressure control.</p><ul><li>1 to 2 MW</li><li>N+1 redundant pumps</li></ul><a class="more" href="#parceria">Learn more</a></div>
+  <div class="mkt"><div class="k">Service</div><h3>Cold Skid and Cold Care</h3><p>Factory-tested hydraulic modules, commissioning, fluid treatment and maintenance.</p><ul><li>Pre-assembled and tested</li><li>Annual contract</li></ul><a class="more" href="#parceria">Learn more</a></div>
+  <div class="mkt"><div class="k">Market</div><h3>Colocation and hyperscale</h3><p>Operators building campuses of hundreds of megawatts in Brazil.</p><a class="more" href="#parceria">See solutions</a></div>
+  <div class="mkt"><div class="k">Market</div><h3>GPU neoclouds</h3><p>Companies renting AI capacity that need to power up dense racks fast.</p><a class="more" href="#parceria">See solutions</a></div>
+  <div class="mkt"><div class="k">Market</div><h3>Enterprise data centers</h3><p>Banks, industry, energy and research bringing GPUs in-house.</p><a class="more" href="#parceria">See solutions</a></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="noticias"><div class="wrap">
+ <h2>Industry news</h2>
+ <div class="news" id="news"></div>
+</div></section>
+
+<section class="band part" id="parceria"><div class="wrap two">
+ <div>
+  <h2>Industrial partnerships</h2>
+  <p>We are looking for a company with scale in manufacturing and thermal management to study with us the economic feasibility of the prototype and of production in Brazil.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn light" href="https://wa.me/5562983177200">Message us on WhatsApp</a></div>
+  <p style="margin-top:12px;font-size:14px">WhatsApp +55 62 98317-7200</p>
+ </div>
+ <div class="trio" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="box"><h3>What we bring</h3><ul><li>Heat-transfer engineering</li><li>A map of the buyers in Brazil</li><li>R&amp;D backed by innovation funding</li></ul></div>
+  <div class="box"><h3>What we seek</h3><ul><li>Industrial cost study</li><li>Supply chain</li><li>Strategic partnership or supply agreement</li></ul></div>
+ </div>
+</div></section>
+
+<footer class="band" id="contato"><div class="wrap">
+ <div>
+  <a class="logo" href="#top" style="color:#fff;margin-bottom:12px">ColdCenters</a>
+  <p>Thermal engineering for the age of artificial intelligence.</p>
+  <p style="color:#fff">Gabriel Bernardi, founder</p>
+  <p>WhatsApp: <a href="https://wa.me/5562983177200" style="color:#fff">+55 62 98317-7200</a></p>
+ </div>
+ <div>
+  <p style="color:#fff;font-weight:600">Sources</p>
+  <ul class="src"><li>Laboratory: the laboratory's public institutional pages and press coverage (2024–2026).</li><li>Redata: Brazilian Law 15,504/2026. Data center capacity: JLL, 2026.</li><li>Transactions: company announcements; Samsung and Modexus as reported by the press (Exame, 2026).</li></ul>
+ </div>
+</div></footer>
+
+<script>
+{
+ const nav=document.querySelector("nav"),menu=document.getElementById("menu");
+ menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+ document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
+ const loop=document.getElementById("loop");
+ const fit=()=>loop.setAttribute("viewBox",innerWidth<=600?"500 20 720 380":"0 0 1240 440");
+ fit();addEventListener("resize",fit);
+ const lab=[["1982","year the laboratory was founded"],["3,000 m²","of test laboratories"],["40+ years","of partnership with a global compressor maker"],["2014","accredited as an industrial innovation unit in refrigeration"]];
+ document.getElementById("lab").innerHTML=lab.map(f=>`<div><div class="n">${f[0]}</div><div class="l">${f[1]}</div></div>`).join("");
+ const cost=[["Coil",42,1],["EC fans",28,0],["Steel frame",13,1],["Assembly and test",9,1],["Electrical and controls",8,0]];
+ document.getElementById("cost").innerHTML=cost.map(c=>`<div class="r"><span>${c[0]}</span><div class="t"><i class="${c[2]?"br":""}" style="width:${c[1]/42*100}%"></i></div><span class="v">~${c[1]}%</span></div>`).join("");
+ const news=[["2026","Market","Samsung in talks to buy Modexus, formerly Modine, for about US$15 billion, according to press reports"],["2026","Market","Ecolab completes acquisition of CoolIT for US$4.75 billion"],["2026","Market","Eaton completes acquisition of Boyd Thermal for US$9.5 billion"],["2026","Brazil","Law 15,504 creates Redata, with a water cap and a benefit for equipment with no Brazilian-made equivalent"],["2026","Brazil","Brazil has 706 MW of data centers in operation and 4.6 GW planned, according to JLL"],["2025","Market","Vertiv buys PurgeRite, a services firm for liquid cooling loops, for about US$1 billion"]];
+ document.getElementById("news").innerHTML=news.map(n=>`<article><span class="d">${n[0]}</span><span class="c">${n[1]}</span><h3>${n[2]}</h3></article>`).join("");
+}
+</script>
+</body>
+</html>
